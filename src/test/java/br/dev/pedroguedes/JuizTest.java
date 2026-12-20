@@ -1,0 +1,40 @@
+package br.dev.pedroguedes;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+import java.io.IOException;
+import java.nio.file.Path;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class JuizTest {
+    private final Juiz juiz = new Juiz(new ComparadorIgnorandoEspacos(), new Compilador(), new Executor());
+    private Problema problema;
+
+    @BeforeEach 
+    void carregarProblema() throws IOException {
+        problema = Problema.carregar(Path.of("problemas/soma"));
+    }
+
+    @Test
+    void solucaoCorretaRecebeAC() throws IOException, InterruptedException {
+        Resultado resultado = juiz.julgar(Path.of("solucoes/soma_ac.cpp"), problema);
+        assertEquals(Veredito.AC, resultado.veredito());
+    }
+
+    @Test
+    void solucaoErradaRecebeWA() throws IOException, InterruptedException {
+        Resultado resultado = juiz.julgar(Path.of("solucoes/soma_wa.cpp"), problema);
+        assertEquals(Veredito.WA, resultado.veredito());
+        assertEquals(1, resultado.numeroTeste());
+    }
+
+    @Test 
+    void solucaoQueNaoCompilaRecebeCE() throws IOException, InterruptedException {
+        Resultado resultado = juiz.julgar(Path.of("solucoes/soma_ce.cpp"), problema);
+        assertEquals(Veredito.CE, resultado.veredito());
+        assertFalse(resultado.mensagem().isBlank());
+    }
+}
