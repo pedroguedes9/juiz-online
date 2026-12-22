@@ -22,7 +22,13 @@ public class Juiz {
                 return Resultado.erroDeCompilacao(resultadoCompilacao.mensagem());
             }
             for(CasoDeTeste casoDeTeste : problema.casosDeTeste()) {
-                ResultadoExecucao resultadoExecucao = executor.executar(resultadoCompilacao.executavel(), casoDeTeste.entrada(), pasta);
+                ResultadoExecucao resultadoExecucao = executor.executar(resultadoCompilacao.executavel(), casoDeTeste.entrada(), pasta, problema.limiteDeTempo());
+                if(resultadoExecucao.excedeuTempo()) {
+                    return Resultado.tempoLimiteExcedido(casoDeTeste.numero());
+                } 
+                if(resultadoExecucao.codigoSaida() != 0) {
+                    return Resultado.erroDeExecucao(casoDeTeste.numero());
+                }
                 if(!comparador.saoIguais(casoDeTeste.saidaEsperada(), resultadoExecucao.saida())) {
                     return Resultado.respostaErrada(casoDeTeste.numero());
                 }

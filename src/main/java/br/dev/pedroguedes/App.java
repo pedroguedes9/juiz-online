@@ -22,10 +22,10 @@ public class App {
             Resultado resultado = juiz.julgar(caminhoSubmissao, problema);
             Veredito veredito = resultado.veredito();
             System.out.printf("%s (%s)", veredito, veredito.getDescricao());
-            if (veredito == Veredito.WA) {
-                System.out.printf(" no teste %d", resultado.numeroTeste());
-            } else if (veredito == Veredito.CE) {
-                System.out.printf("%n%s", resultado.mensagem());
+            switch (veredito) {
+                case WA, TLE, RE -> System.out.printf(" no teste %d", resultado.numeroTeste());
+                case CE -> System.out.printf("%n%s", resultado.mensagem());
+                case AC -> {}
             }
             System.out.println();
         } catch (IOException e) {
