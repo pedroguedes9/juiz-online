@@ -37,4 +37,18 @@ class JuizTest {
         assertEquals(Veredito.CE, resultado.veredito());
         assertFalse(resultado.mensagem().isBlank());
     }
+
+    @Test 
+    void solucaoComLoopInfinitoRecebeTLE() throws IOException, InterruptedException {
+        Resultado resultado = juiz.julgar(Path.of("solucoes/soma_tle.cpp"), problema);
+        assertEquals(Veredito.TLE, resultado.veredito());
+        assertEquals(1, resultado.numeroTeste());
+    }
+
+    @Test
+    void solucaoQueDividePorZeroRecebeRE() throws IOException, InterruptedException {
+        Resultado resultado = juiz.julgar(Path.of("solucoes/soma_re.cpp"), problema);
+        assertEquals(Veredito.RE, resultado.veredito());
+        assertEquals(1, resultado.numeroTeste());
+    }
 }
