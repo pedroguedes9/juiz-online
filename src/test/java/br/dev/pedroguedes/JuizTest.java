@@ -51,4 +51,12 @@ class JuizTest {
         assertEquals(Veredito.RE, resultado.veredito());
         assertEquals(1, resultado.numeroTeste());
     }
+    
+    @Test
+    void contagemCorretaRecebeAC() throws IOException, InterruptedException {
+        Problema contagem = Problema.carregar(Path.of("problemas/contagem"));
+        Resultado resultado = juiz.julgar(Path.of("solucoes/contagem_ac.cpp"), contagem);
+        assertEquals(Veredito.AC, resultado.veredito());
+    }
 }
+
